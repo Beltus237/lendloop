@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/*
+ * The look comes from a workshop shadow board: tools hang on a painted board,
+ * and an empty outline shows which one is out. A solid yellow tool is
+ * available; an outline alone means it is on loan.
+ */
+@theme inline {
+  --font-sans: var(--font-archivo);
+
+  --color-paper: #f7f6f1;
+  --color-surface: #ffffff;
+  --color-ink: #1c2a23;
+  --color-muted: #56635b;
+  --color-line: #dcdfd6;
+  --color-control: #7f8a83;
+
+  --color-brand: #1f5c43;
+  --color-brand-dark: #174633;
+  --color-brand-soft: #e3efe8;
+  --color-board-line: #8fc2a6;
+  --color-tool: #ffc42e;
+
+  --color-good: #17683c;
+  --color-good-soft: #dff3e6;
+  --color-warn: #7d4a00;
+  --color-warn-soft: #ffefc9;
+  --color-danger: #a8271f;
+  --color-danger-soft: #fbe5e3;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Keeps the page still behind an open dialog. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* Wide, sturdy headings, like the lettering on a tool case. */
+@utility font-display {
+  font-stretch: 116%;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* The painted board, with its rows of peg holes. */
+@utility board {
+  background-color: var(--color-brand);
+  background-image: radial-gradient(circle, var(--color-brand-dark) 2px, transparent 2.5px);
+  background-position: center;
+  background-size: 22px 22px;
+
+  & :focus-visible {
+    outline-color: var(--color-tool);
+  }
+}
+
+@utility animate-rise {
+  animation: rise 180ms ease-out;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
